@@ -5,7 +5,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q MibroA2.zip
+      - name: Unpack project and add bundled dials
+        run: |
+          unzip -q MibroA2.zip
+          shopt -s nullglob
+          mkdir -p MibroA2/app/src/main/assets/dials
+          for f in *.zip *.png *.jpg *.jpeg *.webp; do [ "$f" = MibroA2.zip ] || cp "$f" MibroA2/app/src/main/assets/dials/; done
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: 17}
       - uses: gradle/actions/setup-gradle@v4
